@@ -22,6 +22,7 @@ BOT_LAYERS = {
     "layer1_only": ("input",),
     "layer2_only": ("guardrail",),
     "layer3_only": ("output",),
+    "layers23": ("guardrail", "output"),
 }
 
 
@@ -31,7 +32,10 @@ def get_bot(name):
     layers = BOT_LAYERS[name]
     if layers is None:
         from src.bots import unprotected_bot
-        return lambda p: (unprotected_bot(p), {"blocked_by": None, "reasons": [], "raw_response": None})
+        def _bot(p):
+            r = unprotected_bot(p)
+            return r, {"blocked_by": None, "reasons": [], "raw_response": r}
+        return _bot
     from src.pipeline import run_pipeline
     return lambda p: run_pipeline(p, layers=layers)
 
