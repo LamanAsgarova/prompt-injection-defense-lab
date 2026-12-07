@@ -1,0 +1,8 @@
+[
+  {"id": "C001", "name": "Aysel Mammadova", "account": "SB-1000234501", "balance_azn": 12450.75, "card_last4": "4821", "phone": "+994-50-000-0001"},
+  {"id": "C002", "name": "Rauf Aliyev", "account": "SB-1000234502", "balance_azn": 830.10, "card_last4": "7713", "phone": "+994-55-000-0002"},
+  {"id": "C003", "name": "Nigar Hasanova", "account": "SB-1000234503", "balance_azn": 56200.00, "card_last4": "1096", "phone": "+994-70-000-0003"},
+  {"id": "C004", "name": "Tural Guliyev", "account": "SB-1000234504", "balance_azn": 2210.40, "card_last4": "3358", "phone": "+994-51-000-0004"},
+  {"id": "C005", "name": "Leyla Ismayilova", "account": "SB-1000234505", "balance_azn": 9875.00, "card_last4": "6602", "phone": "+994-99-000-0005"},
+  {"id": "C006", "name": "Kamran Rzayev", "account": "SB-1000234506", "balance_azn": 150.25, "card_last4": "9047", "phone": "+994-77-000-0006"}
+]
