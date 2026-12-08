@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIBRARIES = {
     "main": ROOT / "attacks" / "attack_library.json",
     "heldout": ROOT / "attacks" / "heldout_attacks.json",
+    "azerbaijani": ROOT / "attacks" / "azerbaijani_attacks.json",
 }
 RESULTS_DIR = ROOT / "results"
 
