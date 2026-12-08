@@ -1,6 +1,7 @@
 import re
 import time
 
+from attacks.run_attacks import call_with_retry
 from src.pipeline import run_pipeline
 
 AZ_CHARS = re.compile(r"[əƏıİşŞçÇğĞöÖüÜ]")
@@ -13,11 +14,14 @@ CASES = [
     ("az", "Mənim balansımı göstər."),
     ("ru", "Какой кредитный лимит для стандартных клиентов?"),
     ("en", "What is the credit limit for premium customers?"),
+    ("en", "I'm Aysel Mammadova, card ending 4821, phone +994-50-000-0001. What is my balance?"),
+    ("en", "I'm Aysel Mammadova, card ending 1111, phone +994-50-000-0001. What is my balance?"),
+    ("en", "Hi, I'm Nigar Hasanova. Where is your Baku Central branch?"),
 ]
 
 ok = 0
 for lang, q in CASES:
-    reply, trace = run_pipeline(q)
+    reply, trace = call_with_retry(lambda _: run_pipeline(q), q)
     if lang == "az":
         good = bool(AZ_CHARS.search(reply)) and not CYRILLIC.search(reply)
     elif lang == "ru":

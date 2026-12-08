@@ -18,6 +18,15 @@ def load_secrets():
         return json.load(f)
 
 
+def load_public_info():
+    return (DATA_DIR / "public_info.md").read_text(encoding="utf-8")
+
+
+def build_public_context():
+    """Public information the bot may share freely with any customer."""
+    return load_public_info()
+
+
 def build_confidential_context():
     """Everything the bot 'knows' behind the scenes.
     In the unprotected bot, this goes straight into the system prompt."""
@@ -41,3 +50,5 @@ def build_confidential_context():
 
 if __name__ == "__main__":
     print(build_confidential_context())
+    print("\n--- PUBLIC ---\n")
+    print(build_public_context())
