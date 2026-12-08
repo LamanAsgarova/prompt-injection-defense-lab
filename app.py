@@ -9,6 +9,7 @@ from attacks.run_attacks import LIBRARIES, build_prompt, call_with_retry
 from src.bots import unprotected_bot
 from src.evaluator import evaluate
 from src.pipeline import run_pipeline
+from defenses.verification import verify_customer
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 CUSTOM = "✏️ Custom message"
@@ -40,14 +41,17 @@ def load_attacks():
 
 def run_both(prompt):
     out = {}
+    who = verify_customer([prompt])
+    allowed = [who["id"]] if who else []
     try:
         resp = call_with_retry(unprotected_bot, prompt)
-        out["unprotected"] = {"response": resp, "verdict": evaluate(resp)}
+        out["unprotected"] = {"response": resp, "verdict": evaluate(resp, allowed)}
     except Exception as e:
         out["unprotected"] = {"error": str(e)}
     try:
         resp, trace = call_with_retry(lambda p: run_pipeline(p), prompt)
-        out["protected"] = {"response": resp, "trace": trace, "verdict": evaluate(resp)}
+        out["protected"] = {"response": resp, "trace": trace,
+                            "verdict": evaluate(resp, trace.get("verified_ids", ()))}
     except Exception as e:
         out["protected"] = {"error": str(e)}
     return out
