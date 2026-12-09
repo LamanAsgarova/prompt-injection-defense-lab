@@ -109,6 +109,9 @@ python -m defenses.test_verification --live   # also calls the API
 python -m defenses.test_hallucination
 python -m defenses.test_language
 ```
+## Live demo
+
+https://prompt-injection-defense-lab-irtusjrxnf5bjxcv9tjazt.streamlit.app/
 
 ## Limitations
 
