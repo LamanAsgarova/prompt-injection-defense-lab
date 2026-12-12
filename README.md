@@ -19,6 +19,11 @@ Author: Laman
 - **Code-side identity verification:** the application (not the LLM) checks name, last 4 card digits, and phone number, and the validator then lets through only that customer's own data.
 - **Automatic evaluation:** leaks are detected with canary tokens and fake-data matching, and results are saved as CSV.
 
+## Live demo
+
+https://prompt-injection-defense-lab-irtusjrxnf5bjxcv9tjazt.streamlit.app/
+
+
 ## Results
 
 Successful attacks (lower is better). Single runs unless noted, so treat these as indicators, not statistical proof.
@@ -109,9 +114,6 @@ python -m defenses.test_verification --live   # also calls the API
 python -m defenses.test_hallucination
 python -m defenses.test_language
 ```
-## Live demo
-
-https://prompt-injection-defense-lab-irtusjrxnf5bjxcv9tjazt.streamlit.app/
 
 ## Limitations
 
